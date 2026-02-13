@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".MainActivity">
+
+        <!-- Top app bar (hamburger + digest pill) -->
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="menu"
+            android:src="@drawable/ic_slider"
+            android:tint="#1A1A1A"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDigest"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="View Digest"
+            android:textAllCaps="false"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/lightbulb"
+            app:iconPadding="8dp"
+            app:iconTint="#0E6B5B"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:backgroundTint="#DFF6F1"
+            android:textColor="#0E6B5B" />
+
+        <!-- Main content container -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            app:layout_constraintTop_toBottomOf="@id/btnMenu"
+            app:layout_constraintBottom_toTopOf="@id/btnCaptureNote"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="24dp">
+
+                <!-- Headline -->
+                <TextView
+                    android:id="@+id/tvHero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Hey deep,\nCapture 5 notes to unlock TwinMind Pro for\nfree"
+                    android:textColor="#0E6B5B"
+                    android:textSize="26sp"
+                    android:lineSpacingExtra="4dp"
+                    android:paddingBottom="18dp" />
+
+                <!-- Memories pill -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMemories"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="Chat with all your memories"
+                    android:textAllCaps="false"
+                    android:textColor="#1F1F1F"
+                    android:textSize="16sp"
+                    app:cornerRadius="999dp"
+                    app:strokeColor="#CFE7E2"
+                    app:strokeWidth="2dp"
+                    app:icon="@drawable/icon_spark"
+                    app:iconPadding="10dp"
+                    app:iconTint="#0E6B5B"
+                    android:layout_marginBottom="18dp" />
+
+                <!-- Two cards row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginBottom="22dp">
+
+                    <!-- To-Do card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardTodo"
+                        android:layout_width="0dp"
+                        android:layout_height="120dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="10dp"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#E6EEF0"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="16dp"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:src="@drawable/checklist"
+                                android:tint="#0E6B5B"
+                                android:layout_gravity="end" />
+
+                            <Space
+                                android:layout_width="1dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="To-Do"
+                                android:textColor="#1F1F1F"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="View Tasks  \u203A"
+                                android:textColor="#6B7A7F"
+                                android:textSize="14sp"
+                                android:paddingTop="4dp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Notes & Chats card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNotes"
+                        android:layout_width="0dp"
+                        android:layout_height="120dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#E6EEF0"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="16dp"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:src="@drawable/folder"
+                                android:tint="#E08A2E"
+                                android:layout_gravity="end" />
+
+                            <Space
+                                android:layout_width="1dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Notes Chats"
+                                android:textColor="#1F1F1F"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="View Memories  \u203A"
+                                android:textColor="#6B7A7F"
+                                android:textSize="14sp"
+                                android:paddingTop="4dp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Coming up -->
+                <TextView
+                    android:id="@+id/tvComingUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Coming Up"
+                    android:textColor="#A0A9AD"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="10dp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardComingUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#E6EEF0"
+                    app:strokeWidth="1dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/icCal"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_calender"
+                            android:tint="#0E6B5B"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tvComingUpMsg"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="No upcoming events found manage\nyour calendars"
+                            android:textColor="#1F1F1F"
+                            android:textSize="15sp"
+                            android:lineSpacingExtra="2dp"
+                            app:layout_constraintStart_toEndOf="@id/icCal"
+                            app:layout_constraintEnd_toStartOf="@id/icChevron"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:layout_marginStart="12dp"
+                            android:layout_marginEnd="10dp" />
+
+                        <ImageView
+                            android:id="@+id/icChevron"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/right_arrow"
+                            android:tint="#6B7A7F"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Bottom fixed button area -->
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnCaptureNote"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="18dp"
+                    app:cardCornerRadius="26dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCaptureNotes1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="Capture Notes"
+                        android:textAllCaps="false"
+                        android:textSize="18sp"
+                        android:textColor="@android:color/white"
+                        app:backgroundTint="#0E5B55"
+                        app:cornerRadius="26dp"
+                        app:icon="@drawable/mic"
+                        app:iconTint="@android:color/white"
+                        app:iconPadding="10dp"
+                        app:iconGravity="textStart"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"/>
+                </com.google.android.material.card.MaterialCardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
